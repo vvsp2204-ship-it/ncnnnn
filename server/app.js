@@ -12,24 +12,40 @@ const subscriptionRoutes = require('./routes/subscriptionRoutes');
 const { progressRouter, reviewRouter, adminRouter } = require('./routes/miscRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 
 const allowedOrigins = [
   config.clientUrl,
+  'https://studyconnect-dgd.pages.dev',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   'http://localhost:5500',
   'http://127.0.0.1:5500',
   'http://localhost:5000',
   'http://127.0.0.1:5000',
-];
+]
+  .filter(Boolean)
+  .map((url) => url.replace(/\/+$/, ''));
+
+const isLocalDevOrigin = (origin) =>
+  config.nodeEnv !== 'production' &&
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
+const isCloudflarePreviewOrigin = (origin) =>
+  /^https:\/\/[a-z0-9-]+\.studyconnect-dgd\.pages\.dev$/.test(origin);
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+    origin(origin, callback) {
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        isLocalDevOrigin(origin) ||
+        isCloudflarePreviewOrigin(origin)
+      ) {
         return callback(null, true);
       }
-      return callback(new Error(`Origin ${origin} not allowed by CORS`));
+      return callback(new Error(`Not allowed by CORS: ${origin}`));
     },
     credentials: true,
   })
@@ -52,7 +68,7 @@ app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 // Root & Health Check
 app.get('/', (_req, res) => {
   res.status(200).json({
-    service: 'SkillConnect REST API Server',
+    service: 'Study Connect REST API Server',
     status: 'ok',
     clientUrl: config.clientUrl,
     health: '/api/health',
@@ -60,7 +76,7 @@ app.get('/', (_req, res) => {
 });
 
 app.get('/api/health', (_req, res) => {
-  res.status(200).json({ status: 'ok', service: 'SkillConnect API' });
+  res.status(200).json({ status: 'ok', service: 'Study Connect API' });
 });
 
 // API Routes

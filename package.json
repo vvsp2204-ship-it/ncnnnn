@@ -1,7 +1,7 @@
 {
-  "name": "skillconnect",
+  "name": "study-connect",
   "version": "1.0.0",
-  "description": "SkillConnect full-stack learning platform organized into separate client and server applications",
+  "description": "Study Connect full-stack learning platform organized into separate client and server applications",
   "private": true,
   "scripts": {
     "install:all": "npm --prefix server install && npm --prefix client install",

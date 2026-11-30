@@ -26,3 +26,10 @@ serverProc.on('exit', (code) => {
     process.exit(code || 1);
   }
 });
+
+clientProc.on('exit', (code) => {
+  if (code !== 0) {
+    serverProc.kill('SIGTERM');
+    process.exit(code || 1);
+  }
+});

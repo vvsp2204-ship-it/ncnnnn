@@ -1,9 +1,15 @@
 const TOKEN_KEY = 'sc_token';
 const USER_KEY = 'sc_user';
 
-const defaultHost = window.location.hostname === '127.0.0.1' ? '127.0.0.1' : 'localhost';
-export const API_BASE_URL =
-  window.SKILLCONNECT_API_URL || `http://${defaultHost}:5000`;
+const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const defaultApiUrl = isLocalhost
+  ? `http://${window.location.hostname}:5001`
+  : 'https://studyconnect-backend-wyh2.onrender.com';
+const rawBaseUrl =
+  window.API_BASE_URL ||
+  window.SKILLCONNECT_API_URL ||
+  defaultApiUrl;
+export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
 
 export function resolveAssetUrl(url) {
   if (!url) return '/images/course-default.svg';

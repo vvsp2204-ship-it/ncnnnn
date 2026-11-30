@@ -112,7 +112,7 @@ function findFirstSelectableLesson() {
 }
 
 function renderCourseHeader() {
-  document.title = `${currentCourse.title} — SkillConnect`;
+  document.title = `${currentCourse.title} — Study Connect`;
   document.getElementById('courseCategoryBadge').textContent = currentCourse.category;
   document.getElementById('courseLevelBadge').textContent = currentCourse.skillLevel;
 

@@ -46,6 +46,25 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`SkillConnect client running at http://localhost:${PORT}`);
-});
+function startListening(port, retriesRemaining = 10) {
+  const onListening = () => {
+    server.removeListener('error', onError);
+    console.log(`Study Connect client running at http://localhost:${port}`);
+  };
+
+  const onError = (err) => {
+    server.removeListener('listening', onListening);
+    if (err.code === 'EADDRINUSE' && retriesRemaining > 0) {
+      console.warn(`Port ${port} is in use, trying port ${port + 1}...`);
+      startListening(port + 1, retriesRemaining - 1);
+      return;
+    }
+    throw err;
+  };
+
+  server.once('listening', onListening);
+  server.once('error', onError);
+  server.listen(port);
+}
+
+startListening(PORT);
