@@ -16,7 +16,7 @@ app.set('trust proxy', 1);
 
 const allowedOrigins = [
   config.clientUrl,
-  'https://studyconnect-dgd.pages.dev',
+  'https://ncnnnn-1.onrender.com',
   'https://ncnnnn.pages.dev',
   'http://localhost:3000',
   'http://127.0.0.1:3000',
@@ -31,9 +31,6 @@ const allowedOrigins = [
 const isLocalDevOrigin = (origin) =>
   config.nodeEnv !== 'production' &&
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-
-const isCloudflarePreviewOrigin = (origin) =>
-  /^https:\/\/[a-z0-9-]+\.studyconnect-dgd\.pages\.dev$/.test(origin);
 
 app.use(
   cors({
