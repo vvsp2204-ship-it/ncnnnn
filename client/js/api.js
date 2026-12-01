@@ -4,7 +4,7 @@ const USER_KEY = 'sc_user';
 const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const defaultApiUrl = isLocalhost
   ? `http://${window.location.hostname}:5001`
-  : 'https://studyconnect-backend-wyh2.onrender.com';
+  : 'https://ncnnnn.onrender.com';
 const rawBaseUrl =
   window.API_BASE_URL ||
   window.SKILLCONNECT_API_URL ||
