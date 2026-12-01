@@ -5,7 +5,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const defaultClientUrl =
-  nodeEnv === 'production' ? 'https://studyconnect-dgd.pages.dev' : 'http://localhost:3000';
+  nodeEnv === 'production' ? 'https://ncnnnn-1.onrender.com' : 'http://localhost:3000';
 
 const config = {
   port: parseInt(process.env.PORT, 10) || 5000,
